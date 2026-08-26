@@ -1,6 +1,6 @@
-import { Actions } from "./popup";
+import { Actions, Request } from "./types";
 
-const LOGGER_NAME = "[VideoControllerExtension - Keyboard]";
+const LOGGER_NAME = "[VideoControllerExtension]";
 const logger = {
     info: (msg: string, ...args: any[]) => console.info(`${LOGGER_NAME} ${msg}`, ...args),
     warn: (msg: string, ...args: any[]) => console.warn(`${LOGGER_NAME} ${msg}`, ...args)
@@ -11,7 +11,13 @@ const changeSpeed = (action: Actions, value: number) => {
     const videos = Array.from(videoNodes);
     
     if (videos.length === 0) {
-        return;
+        const message = "No video elements found on the page.";
+        logger.warn(message);
+
+        return {
+            success: false,
+            error: message
+        };
     }
 
     const targetVideo = videos.find(video => !video.paused && video.readyState > 0) || videos[0];
@@ -28,7 +34,12 @@ const changeSpeed = (action: Actions, value: number) => {
         }
     }
 
-    logger.info(`Nova velocidade via teclado: ${targetVideo.playbackRate}x`);
+    logger.info(`New speed: ${targetVideo.playbackRate}x`);
+
+    return {
+        success: true,
+        newSpeed: targetVideo.playbackRate
+    };
 };
 
 window.addEventListener("keydown", (event) => {
@@ -54,5 +65,15 @@ window.addEventListener("keydown", (event) => {
         case "r":
             changeSpeed("set", 3);
             break;
+    }
+});
+
+chrome.runtime.onMessage.addListener(({ type, value, action }: Request, _sender, sendResponse) => {
+    if (type === "CHANGE_SPEED") {
+        logger.info(`Received request to change speed: action=${action}, value=${value}`);
+
+        const result = changeSpeed(action, value);
+
+        sendResponse(result);
     }
 });
