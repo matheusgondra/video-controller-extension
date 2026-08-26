@@ -1,4 +1,4 @@
-type Actions = "add" | "set";
+export type Actions = "add" | "set";
 
 const setVideoSpeed = (action: Actions, value: number) => {
     const LOGGER_NAME = "[VideoControllerExtension]";
@@ -23,7 +23,7 @@ const setVideoSpeed = (action: Actions, value: number) => {
     switch (action) {
         case "add": {
             const newRate = targetVideo.playbackRate + value;
-            targetVideo.playbackRate = Math.max(0.1, Number.parseFloat(newRate.toFixed(1)));
+            targetVideo.playbackRate = Math.max(1, Number.parseFloat(newRate.toFixed(1)));
             break;
         }
         case "set": {
