@@ -1,0 +1,43 @@
+body {
+    width: 200px;
+    padding: 12px;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+h3 {
+    font-size: 14px;
+    margin-top: 0;
+    text-align: center;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+button {
+    padding: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #e0e0e0;
+}
+
+#set3x {
+    background-color: #e3f2fd;
+    border-color: #90caf9;
+}
+
+#set3x:hover {
+    background-color: #bbdefb;
+}
