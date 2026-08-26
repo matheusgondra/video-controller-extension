@@ -1,10 +1,11 @@
+import { logger } from "./logger";
 import { Actions, Request, Response } from "./types";
 
 const modifySpeed = (action: Actions, value: number) => {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
         const [currentTab] = tabs;
         if (!currentTab || currentTab.id === undefined) {
-            console.error("Nenhuma aba ativa encontrada!");
+            logger.error("Nenhuma aba ativa encontrada!");
             return;
         }
 
@@ -15,11 +16,11 @@ const modifySpeed = (action: Actions, value: number) => {
         }
         chrome.tabs.sendMessage(currentTab.id, request, (response: Response) => {
             if (chrome.runtime.lastError) {
-                console.error("Error sending message to content script:", chrome.runtime.lastError);
+                logger.error("Error sending message to content script:", chrome.runtime.lastError);
                 return;
             }
 
-            console.info(`Response from content script:`, response);
+            logger.info(`Response from content script:`, response);
         });
     });
 };

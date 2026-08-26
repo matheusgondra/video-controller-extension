@@ -1,10 +1,5 @@
+import { logger } from "./logger";
 import { Actions, Request } from "./types";
-
-const LOGGER_NAME = "[VideoControllerExtension]";
-const logger = {
-    info: (msg: string, ...args: any[]) => console.info(`${LOGGER_NAME} ${msg}`, ...args),
-    warn: (msg: string, ...args: any[]) => console.warn(`${LOGGER_NAME} ${msg}`, ...args)
-};
 
 const changeSpeed = (action: Actions, value: number) => {
     const videoNodes = document.querySelectorAll("video");
