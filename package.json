@@ -1,5 +1,6 @@
 {
-  "name": "video-controller-extension",
+  "name": "Video Controller Extension",
+  "description": "Controlador de velocidade de vídeo com atalhos de teclado.",
   "private": true,
   "version": "1.0.0",
   "type": "module",
