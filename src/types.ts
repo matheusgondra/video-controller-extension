@@ -1,4 +1,4 @@
-export type Actions = "add" | "set";
+export type Actions = "add" | "set" | "toggle";
 
 export type Request = {
     type: "CHANGE_SPEED";
@@ -6,12 +6,12 @@ export type Request = {
     value: number;
 }
 
-type SuccessResponse = {
+export type SuccessResponse = {
     success: true;
     newSpeed: number;
 }
 
-type ErrorResponse = {
+export type ErrorResponse = {
     success: false;
     error: string;
 }

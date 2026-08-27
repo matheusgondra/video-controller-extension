@@ -1,7 +1,8 @@
+import { fail, success } from "./helpers";
 import { logger } from "./logger";
-import { Actions, Request } from "./types";
+import { Actions, Request, Response } from "./types";
 
-const changeSpeed = (action: Actions, value: number) => {
+const changeSpeed = (action: Actions, value: number): Response => {
     const videoNodes = document.querySelectorAll("video");
     const videos = Array.from(videoNodes);
     
@@ -9,10 +10,7 @@ const changeSpeed = (action: Actions, value: number) => {
         const message = "No video elements found on the page.";
         logger.warn(message);
 
-        return {
-            success: false,
-            error: message
-        };
+        return fail(message);
     }
 
     const targetVideo = videos.find(video => !video.paused && video.readyState > 0) || videos[0];
@@ -27,14 +25,21 @@ const changeSpeed = (action: Actions, value: number) => {
             targetVideo.playbackRate = value;
             break;
         }
+        case "toggle": {
+            targetVideo.playbackRate = targetVideo.playbackRate === value ? 1 : value;
+            break;
+        }
+        default: {
+            const message = `Invalid action: ${action}`;
+            logger.error(message);
+
+            return fail(message);
+        }
     }
 
     logger.info(`New speed: ${targetVideo.playbackRate}x`);
 
-    return {
-        success: true,
-        newSpeed: targetVideo.playbackRate
-    };
+    return success(targetVideo.playbackRate);
 };
 
 window.addEventListener("keydown", (event) => {
@@ -58,7 +63,7 @@ window.addEventListener("keydown", (event) => {
             changeSpeed("add", -1);
             break;
         case "r":
-            changeSpeed("set", 3);
+            changeSpeed("toggle", 3);
             break;
     }
 });

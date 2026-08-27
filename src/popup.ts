@@ -19,8 +19,13 @@ const modifySpeed = (action: Actions, value: number) => {
                 logger.error("Error sending message to content script:", chrome.runtime.lastError);
                 return;
             }
+            
+            if (response.success) {
+                logger.info(`Playback speed changed successfully to ${response.newSpeed}x`);
+                return;
+            }
 
-            logger.info(`Response from content script:`, response);
+            logger.error(`Failed to change playback speed: ${response.error}`);
         });
     });
 };
